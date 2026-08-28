@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ordenar Estimulos Argentina v1.1: juego responsive para ordenar silabas o estimulos en casillas.">
+  <title>Ordenar Estimulos Argentina v1.1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">Actividades de ordenamiento</p>
+      <h1>Ordenar Estimulos</h1>
+      <p class="tagline">Arrastra las fichas a las casillas para formar cada palabra antes de que termine el tiempo.</p>
+      <div class="app-meta" aria-label="Informacion del juego">
+        <span>Creador: Ing. Emanuel Bombina</span>
+        <span>Version 1.1</span>
+      </div>
+    </header>
+
+    <section class="setup-panel" id="setupPanel" aria-labelledby="setupTitle">
+      <div class="panel-heading">
+        <h2 id="setupTitle">Preparar actividad</h2>
+        <p class="record" id="recordText">Sin sesiones registradas en este navegador</p>
+      </div>
+
+      <form class="activity-form" id="activityForm">
+        <label for="patientName">Nombre del paciente</label>
+        <input id="patientName" name="patientName" type="text" autocomplete="name" placeholder="Paciente">
+
+        <div class="form-grid">
+          <div>
+            <label for="itemCount">Cantidad de palabras</label>
+            <input id="itemCount" name="itemCount" type="number" min="1" max="40" value="10" inputmode="numeric">
+          </div>
+          <div>
+            <label for="minutes">Minutos</label>
+            <input id="minutes" name="minutes" type="number" min="0" max="30" value="2" inputmode="numeric">
+          </div>
+          <div>
+            <label for="seconds">Segundos</label>
+            <input id="seconds" name="seconds" type="number" min="0" max="59" value="0" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="typography-field">
+          <label for="typography">Tipografia</label>
+          <select id="typography" name="typography">
+            <option value="uppercase">Imprenta mayuscula</option>
+            <option value="lowercase">Imprenta minuscula</option>
+            <option value="cursive">Cursiva</option>
+          </select>
+        </div>
+
+        <label for="activityList">Palabras o estimulos</label>
+        <textarea id="activityList" name="activityList" rows="9" spellcheck="false" placeholder="TA-PE-LO = TAPELO"></textarea>
+        <p class="form-hint" id="activityHint">Formato: fichas separadas con guiones, igual, respuesta correcta.</p>
+
+        <button class="primary-button" type="submit">Iniciar actividad</button>
+      </form>
+    </section>
+
+    <section class="activity-panel hidden" id="activityPanel" aria-label="Juego de ordenar estimulos">
+      <div class="activity-hud">
+        <div>
+          <span class="hud-label">Paciente</span>
+          <strong id="nameText">Paciente</strong>
+        </div>
+        <div>
+          <span class="hud-label">Tiempo</span>
+          <strong id="timerText">00:00</strong>
+        </div>
+        <div>
+          <span class="hud-label">Avance</span>
+          <strong id="progressText">0/10</strong>
+        </div>
+        <div>
+          <span class="hud-label">Correctas</span>
+          <strong id="correctText">0</strong>
+        </div>
+        <div>
+          <span class="hud-label">Errores</span>
+          <strong id="incorrectText">0</strong>
+        </div>
+      </div>
+
+      <div class="game-stage">
+        <div class="prompt-card" aria-live="polite">
+          <span class="round-label" id="roundLabel">Palabra 1</span>
+          <strong id="targetHint">Ordena las fichas</strong>
+        </div>
+
+        <div class="board-wrap">
+          <div class="tile-bank" id="tileBank" aria-label="Fichas disponibles"></div>
+          <div class="drop-board" id="dropBoard" aria-label="Casillas de respuesta"></div>
+        </div>
+
+        <p class="action-feedback" id="actionFeedback">Arrastra con el dedo o clic izquierdo del mouse.</p>
+
+        <div class="activity-actions">
+          <button class="ghost-button" id="clearButton" type="button">Limpiar casillas</button>
+          <button class="primary-button" id="checkButton" type="button">Revisar palabra</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-panel hidden" id="resultsPanel" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Resultado</h2>
+      <p class="winner" id="summaryText"></p>
+      <div class="metrics-grid" id="metricsGrid"></div>
+      <button class="primary-button" id="playAgainButton" type="button">Nueva actividad</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
